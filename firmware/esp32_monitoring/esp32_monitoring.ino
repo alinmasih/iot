@@ -17,7 +17,7 @@ const char* password = "YOUR_WIFI_PASSWORD";
 // Backend URL (Use local IP for testing or Render URL for production)
 // Example Local: "http://192.168.1.10:5000/api/data"
 // Example Render: "https://your-app-name.onrender.com/api/data"
-const char* serverUrl = "http://YOUR_BACKEND_IP:5000/api/data";
+const char* serverUrl = "https://iot-backend-nd7y.onrender.com";
 
 // Device Unique ID
 const String deviceId = "ESP32_DEV_01";
