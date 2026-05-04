@@ -69,7 +69,33 @@ app.get('/api/devices', (req, res) => {
     res.json(devices);
 });
 
-// 3. Get latest data for a specific device
+// 3. Register a new device manually
+app.post('/api/devices', (req, res) => {
+    const { deviceId } = req.body;
+    if (!deviceId) return res.status(400).json({ error: 'DeviceId is required' });
+
+    if (!deviceData[deviceId]) {
+        deviceData[deviceId] = {
+            latest: null,
+            history: []
+        };
+        console.log(`Device registered: ${deviceId}`);
+    }
+    res.status(201).json({ message: 'Device registered successfully', deviceId });
+});
+
+// 4. Delete a device
+app.delete('/api/devices/:deviceId', (req, res) => {
+    const { deviceId } = req.params;
+    if (deviceData[deviceId]) {
+        delete deviceData[deviceId];
+        console.log(`Device removed: ${deviceId}`);
+        return res.json({ message: 'Device removed successfully' });
+    }
+    res.status(404).json({ error: 'Device not found' });
+});
+
+// 5. Get latest data for a specific device
 app.get('/api/latest/:deviceId', (req, res) => {
     const { deviceId } = req.params;
     const data = deviceData[deviceId];
@@ -81,7 +107,7 @@ app.get('/api/latest/:deviceId', (req, res) => {
     res.json(data.latest);
 });
 
-// 4. Get in-memory history for a device
+// 6. Get in-memory history for a device
 app.get('/api/history/:deviceId', (req, res) => {
     const { deviceId } = req.params;
     const data = deviceData[deviceId];
@@ -92,6 +118,7 @@ app.get('/api/history/:deviceId', (req, res) => {
 
     res.json(data.history);
 });
+
 
 // Start server
 app.listen(PORT, () => {
